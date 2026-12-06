@@ -1,0 +1,13 @@
+.git
+.claude
+.env*
+node_modules
+dist
+artifacts
+design-assets
+references
+study-room
+docs
+tests
+*.zip
+*.log

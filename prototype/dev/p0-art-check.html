@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><base href="../">
+<title>全景素材 P0 验收</title><link rel="stylesheet" href="css/proto.css">
+<style>
+.checkbar{position:fixed;z-index:10;top:12px;left:12px;right:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-radius:14px;background:rgba(17,27,44,.9);color:white;font-size:13px}
+.checkbar select,.checkbar button{padding:5px 8px;background:#eef2f7;border-radius:5px;color:#18202c;font-size:13px}.checkbar output{margin-left:auto;color:#b8f5ce}.checkbar label{display:flex;gap:5px;align-items:center}
+</style></head><body class="is-night"><div id="stageHost"></div>
+<div class="checkbar"><b>全景素材验收</b>
+<label>房间<select id="room"><option value="small">4人小屋</option><option value="medium">12人研习社</option><option value="large">25人图书馆</option></select></label>
+<label>光照<select id="phase"><option value="night">夜晚</option><option value="day">白天</option></select></label>
+<label>我的装扮<select id="outfit"><option value="base">围巾</option><option value="hat">毛线帽</option><option value="scholar">学者</option><option value="traveler">旅人</option></select></label>
+<label>人数<select id="occupancy"><option value="full">满员示例</option><option value="partial">部分入座</option><option value="solo">仅自己</option></select></label>
+<label>我的座位<select id="seat"></select></label>
+<label>我的状态<select id="state"><option value="idle">在线</option><option value="read">阅读</option><option value="write">写字</option><option value="rest">休息</option><option value="away">暂离</option></select></label>
+<button id="run">运行全部结构检查</button><output id="result">加载中</output></div>
+<script src="js/config.js"></script><script src="js/room-art-assets.js"></script><script src="js/room-art-v2-assets.js"></script>
+<script src="js/room-art.js"></script>
+<script src="js/scene.js"></script><script src="js/avatar.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+Scene.mount($('stageHost')); Avatar.mount(); Avatar.setLowMotion(true);
+let currentRoom = CFG.ROOMS[0], currentSeat = 0, selectedByClick = null, friendByClick = null;
+function members(room, occupancy='full') {
+  const count = occupancy === 'solo' ? 0 : occupancy === 'partial' ? Math.floor(room.cap/2) : room.cap - 1;
+  return Array.from({length:count},(_,i)=>({id:'sample-'+i,name:'同学'+(i+1),outfit:CFG.OUTFITS[i%4].id,status:'study'}));
+}
+function seatOptions() {
+  $('seat').innerHTML=currentRoom.seats.map((s,i)=>`<option value="${i}">第${i+1}席 · ${s.facing}</option>`).join('');
+  $('seat').value=String(currentSeat);
+}
+async function paint() {
+  currentRoom=CFG.ROOMS.find(r=>r.id===$('room').value);
+  currentSeat=Math.min(currentSeat,currentRoom.cap-1); seatOptions();
+  Scene.setView(currentRoom,'room'); Scene.setNight($('phase').value==='night');
+  await Avatar.setView(currentRoom,'room',currentSeat);
+  await Avatar.setOutfit(CFG.OUTFITS.find(o=>o.id===$('outfit').value));
+  Avatar.setBase($('state').value);
+  Avatar.renderFriends(members(currentRoom,$('occupancy').value));
+}
+['room','phase','outfit','occupancy','state'].forEach(id=>$(id).onchange=()=>paint());
+$('seat').onchange=()=>{currentSeat=+$('seat').value;paint();};
+Avatar.onSeatSelect(index=>{selectedByClick=index;if(!$('run').disabled){currentSeat=index;paint();}});
+Avatar.onFriendClick(id=>{friendByClick=id;if(!$('run').disabled)$('result').textContent='已点击 '+id+'（验收示例成员）';});
+
+$('run').onclick=async()=>{
+  const button=$('run');button.disabled=true;const checks=[];
+  const assert=(condition,message)=>{if(!condition)throw new Error(message);checks.push(message);};
+  try {
+    $('result').textContent='检查中…';
+    const manifests=await Promise.all(['room-art-manifest.json','kanshan-v2/manifest.json'].map(async path=>
+      (await fetch('assets/scene/'+path)).json()));
+    const files=manifests.flatMap(manifest=>manifest.files);
+    let seatOutfitCombinations=0;
+    await Promise.all(files.map(async file=>{
+      const image=new Image();image.src=file.path;await image.decode();
+      assert(image.naturalWidth===file.width&&image.naturalHeight===file.height,'asset '+file.path);
+    }));
+    for(const room of CFG.ROOMS){
+      Scene.setView(room,'room');
+      for(const night of [true,false]){
+        Scene.setNight(night);
+        assert(getComputedStyle($('roomFgDay')).opacity===(night?'0':'1'),room.id+' day occluder');
+        assert(getComputedStyle($('roomFgNight')).opacity===(night?'1':'0'),room.id+' night occluder');
+      }
+      for(const outfit of CFG.OUTFITS){
+        for(let seat=0;seat<room.cap;seat++){
+          for(const pose of ['idle','read','doze']){
+            const layout=RoomArt.layout(room.seats[seat],seat,room,outfit,pose);
+            assert(layout.href.endsWith(`-${outfit.id}-${pose}.webp`),`${layout.id}/${outfit.id}: ${pose}`);
+          }
+          seatOutfitCombinations++;
+          await Avatar.setView(room,'room',seat);await Avatar.setOutfit(outfit);Avatar.setBase('idle');
+          Avatar.renderFriends(members(room));
+          const images=[...Scene.svg.querySelectorAll('#roomFarLayer image,#roomNearLayer image')].filter(im=>im.getAttribute('opacity')!=='0');
+          assert(images.length===room.cap,`${room.id}/${outfit.id}/${seat}: occupancy`);
+          const mine=$('freeAvatarGroup');
+          assert(mine.parentNode.id===(room.seats[seat].facing==='front'?'roomFarLayer':'roomNearLayer'),`${room.id}/${outfit.id}/${seat}: self layer`);
+          for(const id of ['roomFarLayer','roomNearLayer']){
+            const nodes=[...$(id).children];
+            assert(nodes.every((node,i)=>i===0||+nodes[i-1].dataset.depth<=+node.dataset.depth),`${room.id}/${seat}/${id}: depth order`);
+          }
+          for(const image of images){
+            assert(image.getAttribute('href').endsWith('.webp'),room.id+'/'+seat+': webp');
+            const actor=image.parentNode;
+            assert(actor.parentNode.id===(actor.dataset.facing==='front'?'roomFarLayer':'roomNearLayer'),room.id+'/'+seat+': actor layer');
+            assert(Number.isFinite(+image.getAttribute('x'))&&+image.getAttribute('width')>0,room.id+'/'+seat+': bounds');
+            if(actor.dataset.facing==='back')assert(!image.hasAttribute('transform'),room.id+'/'+seat+': back not mirrored');
+          }
+          assert($('roomSeatUI').querySelectorAll('.ftag').length===room.cap,room.id+'/'+seat+': labels above furniture');
+        }
+      }
+      Avatar.setBase('away');
+      assert([...$('freeAvatarGroup').querySelectorAll('image')].every(im=>im.getAttribute('opacity')==='0'),room.id+': away hides self');
+      Avatar.setBase('idle');Avatar.renderFriends([]);
+      assert(Scene.svg.querySelectorAll('.empty-seat').length===room.cap-1,room.id+': empty seats');
+      const empty=Scene.svg.querySelector('.empty-seat'); selectedByClick=null;
+      empty.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      assert(selectedByClick===+empty.dataset.seat,room.id+': seat click callback');
+      Avatar.renderFriends(members(room));friendByClick=null;
+      const friend=Scene.svg.querySelector('.room-friend-actor');
+      friend.dispatchEvent(new MouseEvent('click',{bubbles:true}));
+      assert(friendByClick===friend.dataset.fid,room.id+': friend click callback');
+      assert(Scene.svg.getAttribute('preserveAspectRatio')==='xMidYMid slice',room.id+': panorama fills viewport');
+    }
+    Scene.setView(CFG.ROOMS[0],'desk');await Avatar.setView(CFG.ROOMS[0],'desk',0);Avatar.setBase('read');
+    assert($('roomFarLayer').style.display==='none'&&$('roomFgLayer').style.display==='none'&&$('roomNearLayer').style.display==='none','desk hides panorama');
+    assert($('v2Body').getAttribute('href')===CFG.POSES.read.body,'desk keeps v2 reading frame');
+    assert($('deskLayer').style.display!=='none','desk keeps occlusion');
+    window.P0_CHECK_RESULTS={ok:true,checks:checks.length,seatOutfitCombinations,assets:files.length};
+    $('result').textContent=`通过 ${checks.length} 项 · ${seatOutfitCombinations} 座位/装扮组合 · ${files.length} 素材`;
+    document.title='通过 · 全景素材 P0 验收';
+  }catch(error){window.P0_CHECK_RESULTS={ok:false,error:error.message};$('result').textContent='失败：'+error.message;document.title='失败 · 全景素材 P0 验收';}
+  finally{await paint();button.disabled=false;}
+};
+paint().then(()=>{$('result').textContent='可切换房间、装扮、座位检查';});
+</script></body></html>

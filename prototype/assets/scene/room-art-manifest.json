@@ -1,0 +1,384 @@
+{
+  "version": 1,
+  "scene": {
+    "width": 2560,
+    "height": 1440
+  },
+  "characterHeight": 560,
+  "characters": {
+    "front-base": {
+      "width": 337,
+      "height": 560
+    },
+    "front-hat": {
+      "width": 354,
+      "height": 560
+    },
+    "front-scholar": {
+      "width": 374,
+      "height": 560
+    },
+    "front-traveler": {
+      "width": 394,
+      "height": 560
+    },
+    "back-base": {
+      "width": 374,
+      "height": 560
+    },
+    "back-hat": {
+      "width": 303,
+      "height": 560
+    },
+    "back-scholar": {
+      "width": 383,
+      "height": 560
+    },
+    "back-traveler": {
+      "width": 379,
+      "height": 560
+    },
+    "pan-base": {
+      "width": 380,
+      "height": 560
+    },
+    "pan-hat": {
+      "width": 443,
+      "height": 560
+    },
+    "pan-scholar": {
+      "width": 434,
+      "height": 560
+    },
+    "pan-traveler": {
+      "width": 601,
+      "height": 560
+    }
+  },
+  "files": [
+    {
+      "path": "assets/scene/webp/room-small-day.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 273352,
+      "source": "看山自习室-素材包-2-网页图/webp/small-day-empty.webp",
+      "sourceBytes": 273352,
+      "sha256": "14f6c48298547fb5a5c726076682ed893cc5f470cf0538f7bc04ba5ba27956e9",
+      "role": "background"
+    },
+    {
+      "path": "assets/scene/webp/room-small-day-full.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 286172,
+      "source": "看山自习室-素材包-2-网页图/webp/small-day-full.webp",
+      "sourceBytes": 286172,
+      "sha256": "2babf39286942de49c4c95b3c26d686bdc7a1539981fc2b80731afa5b159948e",
+      "role": "reference-preview"
+    },
+    {
+      "path": "assets/scene/fg/room-small-fg-day.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 483390,
+      "source": "看山自习室-素材包-1-4K成图/前景层/small-fg-昼.png",
+      "sourceBytes": 12124715,
+      "sha256": "5d983eae370b199076a60c5214fa54822b72a3c3a8a0864e26cc7c98a317af6c",
+      "role": "occlusion",
+      "alpha": "lossless",
+      "rgb": "decoded matching background"
+    },
+    {
+      "path": "assets/scene/webp/room-small-night.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 322170,
+      "source": "看山自习室-素材包-2-网页图/webp/small-night-empty.webp",
+      "sourceBytes": 322170,
+      "sha256": "7c04ef5d7f6918e0a8d26ba40cce068944172cc79d71378c475393f0e21972df",
+      "role": "background"
+    },
+    {
+      "path": "assets/scene/webp/room-small-night-full.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 349090,
+      "source": "看山自习室-素材包-2-网页图/webp/small-night-full.webp",
+      "sourceBytes": 349090,
+      "sha256": "7fa34c6a9d6bb17b27ccd14bd5acf023c4cad735043d21ec14d479f64003cc7c",
+      "role": "reference-preview"
+    },
+    {
+      "path": "assets/scene/fg/room-small-fg-night.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 573608,
+      "source": "看山自习室-素材包-1-4K成图/前景层/small-fg-夜.png",
+      "sourceBytes": 12743756,
+      "sha256": "de1b1bc8c1eb8964edbdaf59cf7dc8e6450f8fef1020fccd77adb9e56096be01",
+      "role": "occlusion",
+      "alpha": "lossless",
+      "rgb": "decoded matching background"
+    },
+    {
+      "path": "assets/scene/webp/room-medium-day.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 236384,
+      "source": "看山自习室-素材包-2-网页图/webp/medium-day-empty.webp",
+      "sourceBytes": 236384,
+      "sha256": "c41e247e2d2002c746d078f3de12fb22bf15bc80e56d92887869fecb9b5a9aa6",
+      "role": "background"
+    },
+    {
+      "path": "assets/scene/webp/room-medium-day-full.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 277746,
+      "source": "看山自习室-素材包-2-网页图/webp/medium-day-full.webp",
+      "sourceBytes": 277746,
+      "sha256": "29dadd8c4059e73e8c99a0b10a48a59c8b07ea96b21af5f04aaecfaca1bc2dab",
+      "role": "reference-preview"
+    },
+    {
+      "path": "assets/scene/fg/room-medium-fg-day.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 514014,
+      "source": "看山自习室-素材包-1-4K成图/前景层/medium-fg-昼.png",
+      "sourceBytes": 11700714,
+      "sha256": "7a4e3080101ca8adb67aff75ef48a818d180f79afe7e706f87417ea1d061141d",
+      "role": "occlusion",
+      "alpha": "lossless",
+      "rgb": "decoded matching background"
+    },
+    {
+      "path": "assets/scene/webp/room-medium-night.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 312202,
+      "source": "看山自习室-素材包-2-网页图/webp/medium-night-empty.webp",
+      "sourceBytes": 312202,
+      "sha256": "0a89ba8e1277c18d52d4021edf2fb88416ff2071fd7cf402237c493a8e8c3181",
+      "role": "background"
+    },
+    {
+      "path": "assets/scene/webp/room-medium-night-full.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 339362,
+      "source": "看山自习室-素材包-2-网页图/webp/medium-night-full.webp",
+      "sourceBytes": 339362,
+      "sha256": "4554c849813c516df0c61b8df5af9bf2450e2f057e319dd9f5bfe05a60fbee98",
+      "role": "reference-preview"
+    },
+    {
+      "path": "assets/scene/fg/room-medium-fg-night.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 515508,
+      "source": "看山自习室-素材包-1-4K成图/前景层/medium-fg-夜.png",
+      "sourceBytes": 12678976,
+      "sha256": "922291b288ff0f00439ca6d53498337d7969dc68daee8dcb7b85978c78b75e4e",
+      "role": "occlusion",
+      "alpha": "lossless",
+      "rgb": "decoded matching background"
+    },
+    {
+      "path": "assets/scene/webp/room-large-day.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 340480,
+      "source": "看山自习室-素材包-2-网页图/webp/large-day-empty.webp",
+      "sourceBytes": 340480,
+      "sha256": "8d25af31ddc7829efe1509d593ce713f99677153c001472bd9d5a08d5e7c7cbe",
+      "role": "background"
+    },
+    {
+      "path": "assets/scene/webp/room-large-day-full.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 356920,
+      "source": "看山自习室-素材包-2-网页图/webp/large-day-full.webp",
+      "sourceBytes": 356920,
+      "sha256": "002e5076b785e15d48218c04951b685b2391b053618ffa41a93f07880722bfed",
+      "role": "reference-preview"
+    },
+    {
+      "path": "assets/scene/fg/room-large-fg-day.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 782470,
+      "source": "看山自习室-素材包-1-4K成图/前景层/large-fg-昼.png",
+      "sourceBytes": 12942258,
+      "sha256": "38ef8d2acc198da7e361aacce6ccf9e938e0542c9010f43a58ae384c82abab10",
+      "role": "occlusion",
+      "alpha": "lossless",
+      "rgb": "decoded matching background"
+    },
+    {
+      "path": "assets/scene/webp/room-large-night.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 437042,
+      "source": "看山自习室-素材包-2-网页图/webp/large-night-empty.webp",
+      "sourceBytes": 437042,
+      "sha256": "e588933f4624e4fb731ff767d04e158786b2efdc8eee225afa52a972de889e7e",
+      "role": "background"
+    },
+    {
+      "path": "assets/scene/webp/room-large-night-full.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 439302,
+      "source": "看山自习室-素材包-2-网页图/webp/large-night-full.webp",
+      "sourceBytes": 439302,
+      "sha256": "4976337227517cc469393852048ffdc7bb0b4e00debefb8249910c3e9014a8ae",
+      "role": "reference-preview"
+    },
+    {
+      "path": "assets/scene/fg/room-large-fg-night.webp",
+      "width": 2560,
+      "height": 1440,
+      "bytes": 854138,
+      "source": "看山自习室-素材包-1-4K成图/前景层/large-fg-夜.png",
+      "sourceBytes": 14217850,
+      "sha256": "0271df65d42e1b4ec60565807bc04904dff2e3cc2deea783697e717058ae2c83",
+      "role": "occlusion",
+      "alpha": "lossless",
+      "rgb": "decoded matching background"
+    },
+    {
+      "path": "assets/kanshan-seat/front-base.webp",
+      "width": 337,
+      "height": 560,
+      "bytes": 42512,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/front-base.png",
+      "sourceBytes": 4472394,
+      "sha256": "578056c1194a0f1e84d490e03f7516cb88b96a7560bc1e6b51c8d8d35b5a2b24",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/front-hat.webp",
+      "width": 354,
+      "height": 560,
+      "bytes": 50450,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/front-beanie.png",
+      "sourceBytes": 6005937,
+      "sha256": "a5ebca1f032b258a83b02627339c805d7e7090658ec8f90bca326afb126961ce",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/front-scholar.webp",
+      "width": 374,
+      "height": 560,
+      "bytes": 54676,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/front-scholar.png",
+      "sourceBytes": 5531236,
+      "sha256": "ca7b8a8b0cda375157131b5d002aeecb89f7bde43be5ccdff715e9cfe147d318",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/front-traveler.webp",
+      "width": 394,
+      "height": 560,
+      "bytes": 50280,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/front-traveler.png",
+      "sourceBytes": 5401926,
+      "sha256": "fa19c0123568b7c7be10cef3007387bfab7eb9e7d277298dd4a4134533557903",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/back-base.webp",
+      "width": 374,
+      "height": 560,
+      "bytes": 48986,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/back-base.png",
+      "sourceBytes": 3981207,
+      "sha256": "b8736ad5a020dedc8e95ebf25fea62ef822533bfd30f13d97e24627132423939",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/back-hat.webp",
+      "width": 303,
+      "height": 560,
+      "bytes": 48364,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/back-beanie.png",
+      "sourceBytes": 4450701,
+      "sha256": "5133037ac2fbd19804e77420300a5abfc479af41e7804479137e5c6d2f3cc5b9",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/back-scholar.webp",
+      "width": 383,
+      "height": 560,
+      "bytes": 50646,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/back-scholar.png",
+      "sourceBytes": 3991548,
+      "sha256": "af3f85a24deaac8c7bbd67bb028b9c492b6d129c88a3e9a1fc9629f360c25494",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/back-traveler.webp",
+      "width": 379,
+      "height": 560,
+      "bytes": 47658,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/back-traveler.png",
+      "sourceBytes": 5261180,
+      "sha256": "3913efc7837cf041ff3f8415720725cf7f7607fe876af6a02b2742c0e7fb07f9",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/pan-base.webp",
+      "width": 380,
+      "height": 560,
+      "bytes": 36434,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/pan-base.png",
+      "sourceBytes": 5621881,
+      "sha256": "28c7ae8ce2002b131d7c6c247abf64905df2dd3e8f5e0b387a3363abbe111783",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/pan-hat.webp",
+      "width": 443,
+      "height": 560,
+      "bytes": 49028,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/pan-beanie.png",
+      "sourceBytes": 5627864,
+      "sha256": "d7f3e64eed7ffc49d0ed5a23422567c694a78a3245238a7f04832e7f3a9e0418",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/pan-scholar.webp",
+      "width": 434,
+      "height": 560,
+      "bytes": 52208,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/pan-scholar.png",
+      "sourceBytes": 5620745,
+      "sha256": "36aa1e94dc3b91109f66b43f4a25682b40fff37985487a73ff0fd374977aee24",
+      "role": "character",
+      "targetScale": 2
+    },
+    {
+      "path": "assets/kanshan-seat/pan-traveler.webp",
+      "width": 601,
+      "height": 560,
+      "bytes": 78344,
+      "source": "看山自习室-素材包-3-角色与原型接入/角色帧-水彩看山/pan-traveler.png",
+      "sourceBytes": 4094173,
+      "sha256": "b60c4e333e47ee323454bffdfd7de83143b25ce3f467777a0eaa1c8066a05b45",
+      "role": "character",
+      "targetScale": 2
+    }
+  ]
+}

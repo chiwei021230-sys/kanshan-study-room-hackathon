@@ -1,0 +1,17 @@
+{
+  "name": "kanshan-study-room",
+  "private": true,
+  "scripts": {
+    "start": "node prototype/serve.js",
+    "test": "node --test \"tests/*.test.cjs\"",
+    "build:home": "node tools/build-home.cjs"
+  },
+  "dependencies": {
+    "ws": "8.23.1"
+  },
+  "version": "1.0.0-hackathon",
+  "description": "看山自习室：陪伴学习、知乎检索与知识冰原",
+  "engines": {
+    "node": ">=22"
+  }
+}

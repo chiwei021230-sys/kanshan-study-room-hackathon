@@ -1,0 +1,73 @@
+/* 设计变量：昼 / 夜两套。
+ * 新场景素材是「冰屋夜晚 + 暖灯」的水彩绘本风，所以首页舞台和面板以「深夜蓝 + 奶油纸 + 台灯暖黄 + 极光青」为主。
+ */
+:root, [data-theme="day"] {
+  --paper: #f4ecdd;          /* 页面底：暖纸色 */
+  --paper-2: #fffaf1;        /* 卡片底 */
+  --paper-3: #eadfca;
+  --ink: #33281f;            /* 正文：木质深棕 */
+  --ink-2: #6e5a48;
+  --ink-3: #a08c76;
+  --wood: #5a3d26;           /* 标题暖棕 */
+  --snow-blue: #3f6fe0;      /* 主按钮 */
+  --snow-blue-2: #2c55bd;
+  --aurora: #2fb79a;         /* 极光青绿 */
+  --aurora-2: #7ef0cf;
+  --lamp: #f5bd52;           /* 台灯暖黄 */
+  --live: #2fa36b;
+  --night: #14213d;          /* 深夜蓝 */
+  --line: rgba(51, 40, 31, .12);
+  --glass: rgba(255, 250, 241, .84);
+  --glass-bd: rgba(255, 255, 255, .75);
+  --panel: rgba(255, 249, 238, .9);       /* 叠在场景图上的文字卡 */
+  --panel-ink: #33281f;
+  --shadow: 0 24px 60px -18px rgba(40, 28, 14, .38), 0 2px 8px rgba(40, 28, 14, .08);
+
+  --r-xl: 32px; --r-lg: 24px; --r-md: 16px; --r-sm: 10px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --font-body: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --font-display: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;   /* 待定：标题字体 */
+  --font-hand: var(--font-body);                                                    /* 不用楷体 / 手写体 */
+  --wrap: 1240px;
+}
+
+[data-theme="night"] {
+  --paper: #121c33;
+  --paper-2: #1b2744;
+  --paper-3: #24345a;
+  --ink: #eef2f8;
+  --ink-2: #b9c3d6;
+  --ink-3: #8390a6;
+  --wood: #f6dcae;
+  --snow-blue: #5d88ff;
+  --snow-blue-2: #3c64d6;
+  --aurora: #5fe0bf;
+  --lamp: #ffc861;
+  --line: rgba(255, 255, 255, .12);
+  --glass: rgba(20, 30, 54, .78);
+  --glass-bd: rgba(255, 255, 255, .14);
+  --panel: rgba(16, 26, 50, .78);
+  --panel-ink: #f2f5fb;
+  --shadow: 0 24px 60px -16px rgba(0, 0, 0, .6), 0 2px 8px rgba(0, 0, 0, .25);
+}
+
+/* ===== v4 首页变量（知乎蓝 + 中性灰 + 画面原色）=====
+ * 先只给首页（.kv-page）用；引导页、大厅确认后再迁到这套。 */
+:root, [data-theme="day"] {
+  --kv-blue: #056DE8; --kv-blue-2: #0459C2; --kv-blue-bg: #EBF4FF;
+  --kv-lamp: #F2B544; --kv-ice: #7FC8E6;
+  --kv-bg: #FFFFFF; --kv-bg-2: #F6F7F9;
+  --kv-card: #FFFFFF; --kv-line: #EBEDF0;
+  --kv-ink: #121212; --kv-ink-2: #535861; --kv-ink-3: #8590A6;
+  --kv-shadow: 0 8px 24px -12px rgba(18, 18, 18, .16);
+  --kv-font: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  --kv-num: "DIN Alternate", "SF Pro Display", "Segoe UI", var(--kv-font);
+}
+[data-theme="night"] {
+  --kv-blue: #3E8BF2; --kv-blue-2: #5B9DF5; --kv-blue-bg: rgba(62, 139, 242, .14);
+  --kv-lamp: #F5C25E;
+  --kv-bg: #0F1115; --kv-bg-2: #16191F;
+  --kv-card: #1C2028; --kv-line: #2A2F38;
+  --kv-ink: #EDEEF0; --kv-ink-2: #A3A9B4; --kv-ink-3: #6F7785;
+  --kv-shadow: 0 8px 24px -12px rgba(0, 0, 0, .6);
+}

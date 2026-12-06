@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light"><title>看山 · 动作识别台</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23243d31'/%3E%3Cpath d='M5 28L16 11l7 10 4-6 8 13H5z' fill='none' stroke='%23d0ec91' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="panels.css">
+</head><body>
+<header class="mast"><div class="mast-inner">
+  <div class="brand"><span class="brandmark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M4 29 16 10l8 12 4-7 8 14H4Z"/><path d="m12 24 5-7 4 6"/></svg></span>看山自习室</div>
+  <div class="top-tools"><span class="private"><i></i>本机处理</span><button id="help" class="help" aria-label="使用说明"><i data-icon="help"></i><span>使用说明</span></button></div>
+</div></header>
+<main>
+  <section class="intro"><div><h1>动作识别台<span aria-hidden="true">.</span></h1>
+    <p>让头肩和双手入镜，看看每个动作是怎么被识别的。</p></div>
+    <div class="sources"><button class="button primary" id="camera"><i data-icon="camera"></i><span>开启摄像头</span></button>
+    <button class="button" id="import"><i data-icon="upload"></i>导入视频</button><input hidden type="file" accept="video/*,.webm,.mp4,.mov" id="file"></div>
+  </section>
+  <div class="workbench">
+    <section class="panel preview"><div class="panel-head"><h2><i data-icon="scan"></i>识别画面</h2><span id="sourceLabel" class="meta">摄像头已关闭</span></div>
+      <div id="stage" class="stage">
+        <div id="cover" class="cover"><img id="poster" alt="" src="assets/poster.webp"><div class="shade"></div>
+          <div class="cover-type"><span class="sample-kicker"><i data-icon="film"></i>真人样片</span><h3 id="coverName">举手挥动</h3>
+            <button id="heroPlay" class="hero-play"><i data-icon="playFill"></i>播放样片</button></div>
+        </div>
+        <canvas id="feed" hidden aria-label="识别输入画面"></canvas><canvas id="ink" hidden aria-label="人体关键点与杯瓶标记"></canvas>
+        <div class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div id="frameTag" hidden class="frame-tag"><i></i><span></span></div>
+        <div id="busyBox" hidden class="busy-box"><span class="spinner"></span><strong id="busyText">准备识别模型…</strong></div>
+      </div>
+      <video muted playsinline preload="auto" id="inputVideo" hidden></video>
+      <div class="transport">
+        <button class="little" id="play" aria-label="播放样片" title="播放或暂停"><i data-icon="play"></i></button>
+        <button class="little" id="stop" disabled aria-label="停止识别" title="停止识别"><i data-icon="stop"></i></button>
+        <span class="time" id="time">00:00</span>
+        <div class="seek"><input type="range" aria-label="视频进度" id="seek" min="0" max="1000" value="0" disabled></div>
+        <div class="sample-select"><i data-icon="film"></i><select id="sample" aria-label="选择内置样片"><option value="wave">挥手样片</option><option value="turn">转头样片</option><option value="drink">喝水样片</option></select><i data-icon="down"></i></div>
+      </div>
+      <div id="feedback" class="feedback" role="status" hidden></div>
+      <div class="switchbar">
+        <label class="switch-label"><input type="checkbox" id="skeleton" checked><span class="switch"></span>显示骨架</label>
+        <label class="switch-label"><input type="checkbox" id="cup"><span class="switch"></span>识别杯瓶</label>
+        <span class="rate" title="每秒完成推理的帧数"><i data-icon="wave"></i><b id="rate">—</b> 帧/秒</span>
+      </div>
+    </section>
+    <section class="panel readout"><div class="panel-head"><h2><i data-icon="pulse"></i>实时结果</h2><span class="signal" id="signal"><i></i><span>待机</span></span></div>
+      <div class="action-box"><div class="action-title"><span class="action-glyph"><i data-icon="person"></i></span><span>当前动作</span></div>
+        <div id="action" class="action-text">等待开始</div><p id="tip">播放样片或开启摄像头，动作会显示在这里。</p></div>
+      <dl class="channels">
+        <div><dt><i data-icon="person"></i>身体姿势</dt><dd id="posture">—</dd></div>
+        <div><dt><i data-icon="hand"></i>手部动作</dt><dd id="hand">—</dd></div>
+        <div><dt><i data-icon="chair"></i>座位状态</dt><dd id="seat">—</dd></div>
+        <div><dt><i data-icon="target"></i>学习区域</dt><dd id="area">待校准</dd></div>
+        <div><dt><i data-icon="cup"></i>杯瓶动作</dt><dd id="cupState">未开启</dd></div>
+      </dl>
+      <section id="drinkGuide" class="drink-guide" hidden aria-labelledby="drinkTitle">
+        <div class="drink-head"><h3 id="drinkTitle">喝水过程</h3><span id="drinkCount">本段已记 0 次</span></div>
+        <ol id="drinkSteps" aria-label="已观察到的步骤"><li>拿起杯子</li><li>靠近嘴边</li><li>放下杯子</li></ol>
+        <p id="drinkHint" role="status">让嘴、拿杯的手和杯身同时入镜。</p>
+      </section>
+    </section>
+    <section class="panel log"><div class="panel-head"><h2><i data-icon="clock"></i>动作记录 <span class="count" id="count">0</span></h2><button class="text-button" id="clear" disabled>清空记录</button></div>
+      <div class="log-body"><div class="empty-log" id="emptyLog"><span><i data-icon="list"></i></span><div><strong>还没有动作记录</strong><p>识别到动作变化时，这里会留下时间和名称。</p></div></div><ol id="events" aria-label="动作时间线"></ol></div>
+    </section>
+    <section class="panel calibration"><div class="panel-head"><h2><i data-icon="sliders"></i>个人姿势校准</h2><button id="resetCal" class="text-button" disabled>重置</button></div>
+      <p>按平常习惯坐好，选一种姿势保持 2 秒。两种都可以记录。</p>
+      <div class="cal-actions"><button id="calScreen" disabled><i data-icon="monitor"></i><span>看屏幕</span><b id="screenMark">记录</b></button>
+        <button id="calPaper" disabled><i data-icon="book"></i><span>读写纸笔</span><b id="paperMark">记录</b></button></div>
+      <div id="calInfo" class="cal-status">开始识别后可校准</div><progress id="calProgress" value="0" max="1" hidden aria-label="校准进度"></progress>
+    </section>
+  </div>
+  <footer><span><i data-icon="shield"></i>视频与动作记录只在当前页面处理。</span><button class="text-button" id="credits">模型与样片来源 <i data-icon="arrow"></i></button></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-head"><h2 id="dialogTitle"></h2><button id="closeDialog" aria-label="关闭"><i data-icon="x"></i></button></div>
+  <div id="guide"><p>把镜头放在桌面或屏幕上方，距离以头顶、两肩和双腕都能入镜为宜。左右手按本人方向标记。</p>
+   <dl class="guide-list">
+    <div><dt>举手、挥手和伸展</dt><dd>把一只手或两只手举过肩，稍停片刻。举起前臂左右挥动几次，可以看到挥手记录。双臂向头顶上方伸直时，可识别双臂上伸。</dd></div>
+    <div><dt>转头和坐姿</dt><dd>先平视屏幕、再低头读写，分别点对应的校准按钮。之后可以试试转头、侧倾或向镜头靠近；坐姿持续偏离 20 秒或持续偏出学习区 30 秒会单独记一条。</dd></div>
+    <div><dt>起身和离座</dt><dd>先记录坐姿，保持入镜后站起，再从画面一侧走出并返回。只有看到向边缘移动、随后持续空镜，才会记为可能离座。遮住镜头时会提示看不清。</dd></div>
+    <div><dt>杯瓶和喝水</dt><dd>打开“识别杯瓶”，让嘴、拿杯的手和胸前入镜。看到“已拿杯”后正常喝一口，再自然放下。橙框表示检测到了杯瓶，右侧三步显示本次进度。杯身一直被遮住时，放下途中露出杯身能帮助核对。也可选择“喝水样片”看一次完整过程。</dd></div>
+   </dl><p class="fine">“学习区域”比较头肩和已校准姿势的位置，无法判断你实际看的内容或是否专心。</p></div>
+  <div id="creditBody" hidden><p>人体关键点来自 Google 的 Pose Landmarker Lite，杯瓶检测使用 EfficientDet-Lite0。模型和运行组件随自习室提供，开始识别时在本机加载。</p>
+    <p><a target="_blank" rel="noopener" href="https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker">人体姿态模型</a> · <a target="_blank" rel="noopener" href="https://ai.google.dev/edge/mediapipe/solutions/vision/object_detector">物体检测模型</a> · <a target="_blank" rel="noopener" href="https://github.com/google-ai-edge/mediapipe">MediaPipe 源码</a></p>
+    <p>挥手和转头样片由 NMu11er 创作，本演示裁切了挥手画面，并对这两段视频静音、缩放和转码。两段样片及其预览图沿用署名–相同方式共享 4.0 许可。</p>
+    <p><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:HandWaveExample.webm">挥手原片</a> · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Head_Shake.webm">转头原片</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
+    <p>桌前举杯样片由 Hanna Pad 拍摄，页面实时分析原片，并截取其中一帧作为预览图。<a target="_blank" rel="noopener" href="https://www.pexels.com/video/a-man-is-sitting-at-a-desk-drinking-coffee-6799663/">喝水原片</a> · <a target="_blank" rel="noopener" href="https://www.pexels.com/license/">Pexels 许可</a></p>
+    <p><a href="assets/LICENSE.txt" target="_blank" rel="noopener">查看运行组件与字体许可全文</a></p></div>
+</dialog>
+<script src="drinking.js"></script>
+<script src="recognition.js"></script>
+<script src="vision.js"></script>
+<script src="icons.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script></body></html>

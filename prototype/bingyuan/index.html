@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>看山冰原</title>
+<link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem("kb-theme");if(t==="night"||t==="day")document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="js/embed-pre.js"></script>
+</head>
+<body>
+
+<!-- ============ 落地页 ============ -->
+<section id="landing">
+  <canvas id="heroFx" aria-hidden="true"></canvas>
+  <nav class="hnav">
+    <div class="logo"><span id="navFox"></span>看山冰原</div>
+    <span class="hnav-r"><button class="theme-btn" type="button"></button>看山冰原 · 多观点视图</span>
+  </nav>
+  <div class="hero">
+    <div class="badge"><span>New</span>视觉增强检索 · 刘看山带你探索 ›</div>
+    <div id="heroFox"></div>
+    <h1>把搜索结果<br>变成一片看得懂的冰原</h1>
+    <p class="pos">共识浮在水上，评论区里的发现藏在水下</p>
+    <div class="sbox"><input id="q" aria-label="搜索问题" value="2027年还值得考研吗"><button id="go">开始探索</button></div>
+  <div class="angles" aria-label="推荐搜索角度">
+    <span class="intent" id="intent" title="意图识别">决策类</span>
+    <button>💰 经济成本</button><button>💼 就业回报</button><button>🎓 院校与导师</button><button>📚 上岸经验</button><button>😮‍💨 心态与代价</button>
+  </div>
+  <div class="mods">
+    <span class="mod">① 帖子分类冰原<button class="info" aria-label="标题、正文、评论区、作者身份一起参与分类，每座冰山就是一个文件夹"></button></span>
+    <span class="mod">② 交互式文件夹<button class="info" aria-label="左右转动冰台换子话题，往下滑下潜看水下三层"></button></span>
+    <span class="mod">③ 关联冰岛<button class="info" aria-label="上游 / 平行 / 反向 / 下游四座冰岛，点进去是另一块冰原；迷雾一键去知乎提问"></button></span>
+    <span class="mod">④ AI 图形摘要<button class="info" aria-label="按问题类型自动选图，每个节点可溯源，刘看山讲解"></button></span>
+    <span class="mod dim">⑤ 沉淀分享<button class="info" aria-label="每日小卡 / 月度拼图 / 年度探险志"></button></span>
+  </div>
+  </div>
+</section>
+
+<!-- ============ 加载 ============ -->
+<section id="loading" class="hidden">
+  <div class="walk" id="loadFox"></div>
+  <div class="load-t">刘看山背上背包，出发去冰原探险…</div>
+  <div class="steps" id="steps"></div>
+</section>
+
+<!-- ============ 主应用 ============ -->
+<section id="app" class="hidden">
+  <header>
+    <div class="logo"><span id="logoFox"></span>看山冰原</div>
+    <div class="sbox"><input id="q2" aria-label="搜索问题" value="2027年还值得考研吗"><button id="go2">搜索</button></div>
+    <div class="tabs">
+      <button data-tab="map" class="on">🗺 冰原地图</button>
+      <button data-tab="summary">🦊 AI 图形摘要</button>
+      <button data-tab="mine">📅 我的冰原</button>
+    </div>
+    <button class="theme-btn" type="button"></button>
+  </header>
+
+  <div id="tab-map">
+    <div class="toolbar">
+      <label><input type="checkbox" data-f="hot">高赞(≥3k)</label>
+      <label><input type="checkbox" data-f="verified">认证答主</label>
+      <label><input type="checkbox" data-f="lived">亲历者</label>
+      <button class="dive-btn" id="diveBtn">🫧 下潜</button>
+      <div class="legend"><span>‹ › 换子话题</span><span>↓ 下潜看水下</span><span>点冰岛换问题</span></div>
+    </div>
+    <div class="stage">
+      <svg id="map" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMin meet" role="img" aria-label="冰原地图：冰台上每座冰山是一个子话题，远方冰岛是关联问题"></svg>
+      <button class="rot l" id="rotL" aria-label="向左转动冰台">‹</button>
+      <button class="rot r" id="rotR" aria-label="向右转动冰台">›</button>
+      <div id="focus" aria-live="polite"></div>
+      <div id="tip" class="hidden"></div>
+      <aside id="panel"></aside>
+    </div>
+  </div>
+
+  <div id="tab-summary" class="hidden"><div class="sumwrap" id="sumwrap"></div></div>
+  <div id="tab-mine" class="hidden"><div class="minewrap" id="minewrap"></div></div>
+
+  <footer id="trail" aria-label="航线"></footer>
+</section>
+
+<div id="modal" class="hidden"></div>
+
+<script src="js/data.js"></script>
+<script src="js/data-train.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/kanshan.js"></script>
+<script src="js/state.js"></script>
+<script src="js/map.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/summary.js"></script>
+<script src="js/mine.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/main.js"></script>
+<script src="js/delight.js"></script>
+<script src="../js/session-keys.js"></script>
+<script src="js/live-atlas.js"></script>
+<script src="js/embed.js"></script>
+</body>
+</html>

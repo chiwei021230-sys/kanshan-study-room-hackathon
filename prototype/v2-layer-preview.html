@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>看山自习室 v2 · 小范围拆层验收器</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #0f1724; color: #eef3fa; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  .layout { display: grid; grid-template-columns: 1fr 310px; height: 100%; }
+  .stage-wrap { position: relative; display: grid; place-items: center; overflow: hidden; background: #0b111c; }
+  .stage {
+    position: relative;
+    width: min(100%, calc(100vh * 2047 / 1152));
+    aspect-ratio: 2047 / 1152;
+    user-select: none;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,.55);
+  }
+  .stage img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: fill; pointer-events: none;
+    transition: none;
+  }
+  .stage.day-lift img.char-layer { filter: brightness(1.06) contrast(0.98); }
+  .panel {
+    background: #161f30; border-left: 1px solid rgba(255,255,255,.09);
+    padding: 18px 16px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px;
+  }
+  h1 { font-size: 16px; font-weight: 600; }
+  .sub { font-size: 12px; color: #8fa3bf; margin-top: 3px; line-height: 1.5; }
+  .card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 12px; padding: 12px; }
+  .card h2 { font-size: 12px; color: #9ab2d4; text-transform: uppercase; letter-spacing: .8px; margin-bottom: 10px; }
+  .btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  button {
+    flex: 1; min-width: 60px; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06);
+    color: #e6eef9; font-size: 13px; cursor: pointer;
+  }
+  button:hover { background: rgba(255,255,255,.13); }
+  button.on { background: #3d86ee; border-color: #63a0f7; color: #fff; font-weight: 600; }
+  label.chk { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 4px 0; cursor: pointer; }
+  label.chk input { accent-color: #3d86ee; }
+  .slider-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #b8c8df; margin-top: 8px; }
+  .slider-row input { flex: 1; accent-color: #f5b942; }
+  .badge { font-size: 11px; color: #8fa3bf; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <!-- Layer 0: 背景（夜/昼） -->
+      <img id="L_bg" src="assets/v2/room-v2-night.png" alt="bg" />
+      <!-- Layer 1: 桌后角色身体 + 桌下小黑腿（无眼底模） -->
+      <img id="L_body" class="char-layer" src="assets/v2/layers/kanshan-body-noeye.png" alt="body" />
+      <!-- Layer 2: 像素级对齐表情差分 -->
+      <img id="L_expr" class="char-layer" src="assets/v2/layers/expr-open.png" alt="expr" />
+      <!-- Layer 3: 桌面木板遮挡层（夜/昼同步切换） -->
+      <img id="L_desk" src="assets/v2/layers/desk-night.png" alt="desk" />
+      <!-- Layer 4: 桌面书本与便签纸（纹丝不动） -->
+      <img id="L_nb" class="char-layer" src="assets/v2/layers/props-notebook.png" alt="notebook" />
+      <!-- Layer 5: 压纸左手臂 -->
+      <img id="L_larm" class="char-layer" src="assets/v2/layers/write-left-arm.png" alt="left-arm" />
+      <!-- Layer 6: 握笔右手微动帧 -->
+      <img id="L_hand" class="char-layer" src="assets/v2/layers/write-hand-0.png" alt="write-hand" />
+      <!-- Layer 7: 前景物品遮挡（杯子+书摞+电脑+笔筒） -->
+      <img id="L_fg" src="assets/v2/layers/fg-props-night.png" alt="fg-props" />
+      <!-- 校准对照：原始母版叠加 -->
+      <img id="L_master" src="assets/v2/master-night.png" alt="master" style="opacity:0" />
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div>
+      <h1>v2 小范围拆层验收器</h1>
+      <div class="sub">未修改原 prototype。所有图层统一 2047×1152 画布，零坐标硬凑。</div>
+    </div>
+
+    <div class="card">
+      <h2>场景与状态</h2>
+      <div class="btn-row">
+        <button id="btnNight" class="on">夜景</button>
+        <button id="btnDay">白天</button>
+      </div>
+      <div class="btn-row" style="margin-top:8px">
+        <button id="btnSeated" class="on">在座写作</button>
+        <button id="btnAway">空座离开</button>
+      </div>
+      <label class="chk" style="margin-top:8px">
+        <input type="checkbox" id="chkDayLift" checked /> 白天角色轻微提亮 (+6%)
+      </label>
+    </div>
+
+    <div class="card">
+      <h2>微动演示（纸本锁死不动）</h2>
+      <label class="chk"><input type="checkbox" id="chkWriteAnim" checked /> 写字右手 3 帧微动</label>
+      <label class="chk"><input type="checkbox" id="chkBlinkAnim" checked /> 自动自然眨眼（每 3~5 秒）</label>
+      <div class="btn-row" style="margin-top:8px">
+        <button data-expr="open" class="on">睁眼</button>
+        <button data-expr="blink">闭眼</button>
+        <button data-expr="smile">微笑</button>
+        <button data-expr="think">思考</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>母版叠加对照（验收还原度）</h2>
+      <div class="slider-row">
+        <span>拆层</span>
+        <input type="range" id="masterAlpha" min="0" max="100" value="0" />
+        <span id="masterPct">0%</span>
+      </div>
+      <div class="badge" style="margin-top:6px">拖动滑块对比原 master-night.png（建议先切回夜景+睁眼）</div>
+    </div>
+
+    <div class="card">
+      <h2>逐层开关（共 8 层）</h2>
+      <label class="chk"><input type="checkbox" data-layer="L_fg" checked /> 7. 前景物品（杯/书/电脑）</label>
+      <label class="chk"><input type="checkbox" data-layer="L_hand" checked /> 6. 握笔右手（3 帧）</label>
+      <label class="chk"><input type="checkbox" data-layer="L_larm" checked /> 5. 压纸左手臂</label>
+      <label class="chk"><input type="checkbox" data-layer="L_nb" checked /> 4. 笔记本与便签纸</label>
+      <label class="chk"><input type="checkbox" data-layer="L_desk" checked /> 3. 桌面木板遮挡</label>
+      <label class="chk"><input type="checkbox" data-layer="L_expr" checked /> 2. 表情差分（眼睛）</label>
+      <label class="chk"><input type="checkbox" data-layer="L_body" checked /> 1. 看山身体 + 桌下小腿</label>
+      <label class="chk"><input type="checkbox" data-layer="L_bg" checked /> 0. 干净房间底图</label>
+    </div>
+  </aside>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const stage = $('stage');
+const L = {
+  bg: $('L_bg'), body: $('L_body'), expr: $('L_expr'),
+  desk: $('L_desk'), nb: $('L_nb'), larm: $('L_larm'),
+  hand: $('L_hand'), fg: $('L_fg'), master: $('L_master')
+};
+let isNight = true, isSeated = true, baseExpr = 'open', isBlinking = false;
+
+function updateTheme() {
+  const t = isNight ? 'night' : 'day';
+  L.bg.src = `assets/v2/room-v2-${t}.png`;
+  L.desk.src = `assets/v2/layers/desk-${t}.png`;
+  L.fg.src = `assets/v2/layers/fg-props-${t}.png`;
+  $('btnNight').classList.toggle('on', isNight);
+  $('btnDay').classList.toggle('on', !isNight);
+  stage.classList.toggle('day-lift', !isNight && $('chkDayLift').checked);
+}
+
+function updateSeated() {
+  const charIds = ['L_body', 'L_expr', 'L_nb', 'L_larm', 'L_hand'];
+  charIds.forEach(id => {
+    const chk = document.querySelector(`input[data-layer="${id}"]`);
+    $(id).style.display = (isSeated && chk.checked) ? '' : 'none';
+  });
+  $('btnSeated').classList.toggle('on', isSeated);
+  $('btnAway').classList.toggle('on', !isSeated);
+}
+
+$('btnNight').onclick = () => { isNight = true; updateTheme(); };
+$('btnDay').onclick = () => { isNight = false; updateTheme(); };
+$('chkDayLift').onchange = updateTheme;
+$('btnSeated').onclick = () => { isSeated = true; updateSeated(); };
+$('btnAway').onclick = () => { isSeated = false; updateSeated(); };
+
+// 逐层开关
+document.querySelectorAll('input[data-layer]').forEach(chk => {
+  chk.onchange = () => {
+    const id = chk.dataset.layer;
+    const isChar = ['L_body','L_expr','L_nb','L_larm','L_hand'].includes(id);
+    $(id).style.display = (chk.checked && (!isChar || isSeated)) ? '' : 'none';
+  };
+});
+
+// 表情按钮
+document.querySelectorAll('button[data-expr]').forEach(btn => {
+  btn.onclick = () => {
+    baseExpr = btn.dataset.expr;
+    isBlinking = false;
+    L.expr.src = `assets/v2/layers/expr-${baseExpr}.png`;
+    document.querySelectorAll('button[data-expr]').forEach(b => b.classList.toggle('on', b === btn));
+  };
+});
+
+// 母版对照滑块
+$('masterAlpha').oninput = e => {
+  const v = +e.target.value;
+  L.master.style.opacity = v / 100;
+  $('masterPct').textContent = v + '%';
+};
+
+// 写字 3 帧微动循环（0 -> 1 -> 0 -> 2）
+const handSeq = [0, 1, 0, 2];
+let handIdx = 0;
+setInterval(() => {
+  if (!$('chkWriteAnim').checked || !isSeated) return;
+  handIdx = (handIdx + 1) % handSeq.length;
+  L.hand.src = `assets/v2/layers/write-hand-${handSeq[handIdx]}.png`;
+}, 320);
+
+// 自然随机眨眼（仅在睁眼/思考态触发）
+function scheduleBlink() {
+  const delay = 2800 + Math.random() * 2400;
+  setTimeout(() => {
+    if ($('chkBlinkAnim').checked && isSeated && (baseExpr === 'open' || baseExpr === 'think')) {
+      isBlinking = true;
+      L.expr.src = 'assets/v2/layers/expr-blink.png';
+      setTimeout(() => {
+        if (isBlinking) {
+          isBlinking = false;
+          L.expr.src = `assets/v2/layers/expr-${baseExpr}.png`;
+        }
+      }, 150);
+    }
+    scheduleBlink();
+  }, delay);
+}
+scheduleBlink();
+</script>
+</body>
+</html>
