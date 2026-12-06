@@ -4,6 +4,8 @@
 
 知乎黑客松 S3 参赛作品 · 源码公开版 · `1.0.0-hackathon`
 
+> 发布状态（2026 年 12 月 7 日）：整合源码、部署包和本地/容器验证已完成；现有域名仍运行此前版本，新版正在等待腾讯云及首页发布权限。下文体验指引对应本仓库版本。
+
 - [在线体验](https://kanshanstudy.asia/) · [直接进入自习室](https://kanshan-study-room-361134-14-1552681161.sh.run.tcloudbase.com/)
 - [体验指南](docs/EXPERIENCE.md) · [产品说明计划书](docs/PRODUCT-PLAN.md) · [部署说明](docs/DEPLOYMENT.md)
 - [功能状态与验证](docs/VALIDATION.md) · [素材及组件说明](THIRD_PARTY_NOTICES.md)
