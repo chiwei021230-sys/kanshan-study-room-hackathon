@@ -17,3 +17,14 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       - run: npm run build:home
+      - name: Build production container
+        run: docker build -t kanshan-check .
+      - name: Check production routes
+        run: |
+          docker run -d --name kanshan-check -p 127.0.0.1:8080:8080 kanshan-check
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8080/api/health
+          curl --fail --silent --output /dev/null http://127.0.0.1:8080/site/
+          curl --fail --silent --output /dev/null http://127.0.0.1:8080/bingyuan/
+      - name: Stop production container
+        if: always()
+        run: docker rm -f kanshan-check || true
