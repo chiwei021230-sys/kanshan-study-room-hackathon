@@ -7,3 +7,4 @@ artifacts/
 *.log
 *.zip
 .DS_Store
+recordings/

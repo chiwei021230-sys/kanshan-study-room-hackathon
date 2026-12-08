@@ -37,7 +37,6 @@ window.SitePages.home = function () {
   const jump = (id) => (e) => { e.preventDefault(); scrollTo(id); };
   const rv = (el, d = 0) => { el.classList.add('v5-rv'); if (d) el.style.setProperty('--d', d + 's'); return el; };
   const enterHref = window.KanshanEntryUrl('personal');
-  const tourHref = window.KanshanEntryUrl('tour');
 
   /* 格子：cls 决定在拼图里占几格 */
   const tile = (cls, ...kids) => rv(h('article', { class: 'v5-tile ' + cls }, ...kids));
@@ -65,7 +64,7 @@ window.SitePages.home = function () {
     h('div', { class: 'v5-wrap v5-hero-in' }, h('div', { class: 'v5-hero-copy' },
       h('h1', { id: 'v5-title' }, H.title[0], h('br'), H.title[1]),
       h('p', {}, H.sub[0], h('br'), H.sub[1]),
-      h('div', { class: 'v8-entry-actions' }, h('a', { class: 'v5-btn', href: enterHref }, H.cta, icon('arrow')), h('a', { class: 'v5-btn v8-btn-secondary', href: tourHref }, '1 分钟体验', icon('arrow'))))));
+      h('div', { class: 'v8-entry-actions' }, h('a', { class: 'v5-btn', href: enterHref }, H.cta, icon('arrow'))))));
 
   /* ---------- 01 陪伴 ---------- */
   /* 对齐规则：同一行的格子等高，图片固定比例并贴在格子底部 → 同一行的图上下边都对齐 */

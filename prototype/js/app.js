@@ -1295,6 +1295,8 @@ window.App = (function () {
 
       const doSave = (openReportAfter = false, silentToast = false) => {
         clearAll();
+        // 体验引导里的示例战报：只展示，不写入学习记录
+        if (rev.preview) { close(); if (openReportAfter) window.Report?.open('day'); return; }
         const noteVal = ($('#revNote', m)?.value || '').trim();
         const markDone = Boolean($('#revMarkDone', m)?.checked);
         if (markDone && activeTodo) activeTodo.done = true;
@@ -1325,6 +1327,7 @@ window.App = (function () {
 
       $('#revDiscard', m) && ($('#revDiscard', m).onclick = () => {
         clearAll();
+        if (rev.preview) { close(); return; }
         Study.deleteReview(rev.id);
         close();
         renderBar(); window.Report?.refresh();
@@ -1335,6 +1338,12 @@ window.App = (function () {
       $('#revSave', m).onclick = () => doSave(false, false);
       $('#revNote', m)?.addEventListener('keydown', (e) => { if (e.key === 'Enter') doSave(false, false); });
     });
+  }
+
+  /* 体验引导：展示一份示例战报（52 分钟、2 杯水），不写入学习记录 */
+  function previewSessionReview() {
+    const end = Date.now();
+    openSessionReview({ id: 'tour-preview', preview: true, start: end - 52 * 60000, end, ms: 52 * 60000, waterCount: 2 });
   }
 
   function endStudy() {
@@ -2271,6 +2280,6 @@ window.App = (function () {
   return Object.assign(app, {
     say, hideBubble, renderBar, syncAvatar, syncLaptopGoal, seatTag, applySound, toggleNight,
     triggerReminder, dismissReminder, startStudy, endStudy, placeFloating, closePopovers,
-    visitFriend, leaveVisit, openGoalHub, openTaskPop, promoteNoteToTask, openHelpModal,
+    visitFriend, leaveVisit, openGoalHub, previewSessionReview, openTaskPop, promoteNoteToTask, openHelpModal,
   });
 })();
