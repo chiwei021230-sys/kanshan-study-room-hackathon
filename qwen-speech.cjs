@@ -1,4 +1,6 @@
-/* 本机讨论桌与百炼之间的实时语音代理。仅接受同源本机连接。 */
+/* 千问实时语音代理：连接讨论桌与百炼，转发音频并返回增量字幕。
+ * 仅接受同源本机连接，负责会话初始化、停止收尾和连接清理。
+ */
 const { WebSocket, WebSocketServer } = require('ws');
 const { randomUUID } = require('node:crypto');
 const endpoints = {
