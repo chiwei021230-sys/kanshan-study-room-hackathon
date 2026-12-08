@@ -4,8 +4,14 @@
     "revision": "2365baeacb507f821a0c8120fcee3d484dba7a07",
     "directory": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17",
     "files": {
-      "tokens": { "name": "tokens.txt", "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc" },
-      "model": { "name": "model.int8.onnx", "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51" }
+      "tokens": {
+        "name": "tokens.txt",
+        "sha256": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc"
+      },
+      "model": {
+        "name": "model.int8.onnx",
+        "sha256": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51"
+      }
     }
   },
   "paraformer": {
@@ -13,8 +19,14 @@
     "revision": "63ddc3cd0f2810b68289a7b3876e62ef5d53d6df",
     "directory": "sherpa-onnx-paraformer-zh-small-2024-03-09",
     "files": {
-      "tokens": { "name": "tokens.txt", "sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa" },
-      "model": { "name": "model.int8.onnx", "sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec" }
+      "tokens": {
+        "name": "tokens.txt",
+        "sha256": "4b2d964e18b9cf139b473003b6698fb2ed9a2a5ec55b93daa677b28f578897aa"
+      },
+      "model": {
+        "name": "model.int8.onnx",
+        "sha256": "3ef6c19369b912f7caf3cef8e545c5ccd1a33d9d7ec792a46668dc41c4b229ec"
+      }
     }
   },
   "whisper": {
@@ -22,9 +34,18 @@
     "revision": "8f3c18b358db4d1f2fc1eae49d75cd20989e4309",
     "directory": "sherpa-onnx-whisper-small",
     "files": {
-      "tokens": { "name": "small-tokens.txt", "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126" },
-      "encoder": { "name": "small-encoder.int8.onnx", "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9" },
-      "decoder": { "name": "small-decoder.int8.onnx", "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee" }
+      "tokens": {
+        "name": "small-tokens.txt",
+        "sha256": "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126"
+      },
+      "encoder": {
+        "name": "small-encoder.int8.onnx",
+        "sha256": "4cbe7b22fa9026b843b60a68640c747de05bafb1a11b57edc0e66c232d9f33a9"
+      },
+      "decoder": {
+        "name": "small-decoder.int8.onnx",
+        "sha256": "acad50b5c782696e91b55914cc5ab4f756f1532f76e22aa6fc615f39fb69a8ee"
+      }
     }
   }
 }
