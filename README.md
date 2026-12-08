@@ -64,18 +64,26 @@ npm start
 
 ## 目录
 
-```text
-prototype/site/      产品介绍页
-prototype/index.html 自习室入口
-prototype/js/        学习、陪伴、知识工作区与体验引导
-prototype/bingyuan/  冰原资源
-prototype/public/   视觉识别与语音资源及原许可证
-prototype/serve.js   Node HTTP 服务
-tests/              功能与存档隔离回归测试
-tools/              首页构建、可选语音模型安装与引导录制
-docs/               PRD、产品长图、体验、部署及验证文档
-Dockerfile          容器构建入口
-```
+| 文件或目录 | 功能 |
+| --- | --- |
+| [.github](.github/) | 持续集成：自动化测试、首页构建与容器检查 |
+| [docs](docs/) | 产品设计 PRD、计划书长图、体验与部署文档 |
+| [prototype](prototype/) | 自习室前后端、产品介绍页与运行素材 |
+| [tests](tests/) | 功能、计时与个人/示例数据隔离自动化测试 |
+| [tools](tools/) | 首页构建、语音模型安装与引导录制工具 |
+| [.dockerignore](.dockerignore) | 容器构建时排除本地凭证、依赖与非运行资料 |
+| [.env.example](.env.example) | 知乎检索、语音和模型服务配置模板 |
+| [.gitignore](.gitignore) | 本地凭证、依赖和生成文件的 Git 忽略规则 |
+| [Dockerfile](Dockerfile) | 自习室 Node 服务容器构建与启动 |
+| [package.json](package.json) | 项目依赖、运行环境与启动/测试/构建命令 |
+| [package-lock.json](package-lock.json) | 依赖的固定版本与完整性校验信息 |
+| [local-speech-models.json](local-speech-models.json) | 本机语音模型来源、文件与校验清单 |
+| [local-speech.cjs](local-speech.cjs) | 本机语音片段识别服务 |
+| [qwen-speech.cjs](qwen-speech.cjs) | 千问实时语音代理与增量字幕 |
+| [COPYRIGHT.md](COPYRIGHT.md) | 原创代码与素材的版权边界 |
+| [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | 第三方组件、模型、素材与内容来源 |
+| [README.md](README.md) | 产品介绍、体验入口与目录导航 |
+
 
 ## 版权与公开范围
 
