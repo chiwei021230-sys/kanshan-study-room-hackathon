@@ -4,7 +4,7 @@
 
 知乎黑客松 S3 参赛作品 · 团队：良将、古茶、迟惟、小坨罗
 
-[产品官网](https://kanshanstudy.asia/) · [进入自习室](https://kanshan-study-room-361134-14-1552681161.sh.run.tcloudbase.com/) · [产品设计 PRD](docs/PRD.md) · [体验指南](docs/EXPERIENCE.md)
+[产品官网](https://kanshanstudy.asia/) · [进入自习室](https://kanshan-study-room-361134-14-1552681161.sh.run.tcloudbase.com/) · [演示视频（哔哩哔哩）](https://www.bilibili.com/video/BV1pLkSzeEFK/) · [产品设计 PRD](docs/PRD.md) · [体验指南](docs/EXPERIENCE.md)
 
 ## 产品设计文档
 
