@@ -1,5 +1,7 @@
 {
   "name": "kanshan-study-room",
+  "version": "1.0.0-hackathon",
+  "description": "看山自习室：陪伴学习、知乎检索与知识冰原",
   "private": true,
   "scripts": {
     "start": "node prototype/serve.js",
@@ -9,8 +11,6 @@
   "dependencies": {
     "ws": "8.23.1"
   },
-  "version": "1.0.0-hackathon",
-  "description": "看山自习室：陪伴学习、知乎检索与知识冰原",
   "engines": {
     "node": ">=22"
   }
