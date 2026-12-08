@@ -1,3 +1,4 @@
+# 仓库忽略规则：保护本地凭证，排除依赖、模型、构建产物和录制文件。
 node_modules/
 .env*
 !.env.example
