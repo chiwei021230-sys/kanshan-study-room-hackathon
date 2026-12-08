@@ -1,4 +1,6 @@
-/* 仅在本机服务内存中对一句话做第二遍识别。 */
+/* 本机语音识别服务：读取模型清单，串行执行语音片段识别。
+ * 音频仅在本机服务内存中处理，用于基础字幕后的第二遍识别。
+ */
 const fs = require('node:fs');
 const path = require('node:path');
 const catalog = require('./local-speech-models.json');
